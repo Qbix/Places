@@ -5,9 +5,8 @@
   font-style: normal;
 }
 
-[class^="qp-places"], [class*=" qp-places"] {
-  /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: 'qplatform-places' !important;
+[class^="qp-places"],
+[class*=" qp-places"] {
   speak: never;
   font-style: normal;
   font-weight: normal;
@@ -18,6 +17,11 @@
   /* Better Font Rendering =========== */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+[class^="qp-places"]:before,
+[class*=" qp-places"]:before {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'qplatform-places' !important;
 }
 
 .qp-places-add-outline:before {
