@@ -769,6 +769,11 @@ Q.beforeInit.set(function () {
 
 Q.Streams.Message.shouldRefreshStream("Places/location/updated", true);
 
+// Adds "Location" to the + menu of Streams/chat
+if (Q.Streams && Q.Streams.Chat && Q.Streams.Chat.extensions) {
+	Q.Streams.Chat.extensions.push('Places/location/chat');
+}
+
 Q.text.Places = {
 
 };
@@ -785,6 +790,10 @@ Q.Tool.define({
 	"Places/user/location":    "{{Places}}/js/tools/user/location.js",
 	"Places/location":         "{{Places}}/js/tools/location.js",
 	"Places/location/preview": "{{Places}}/js/tools/location/preview.js",
+	"Places/location/chat": {
+		js:  "{{Places}}/js/tools/location/chat.js",
+		css: "{{Places}}/css/tools/locationChat.css"
+	},
 	"Places/locations": {
 		js:  "{{Places}}/js/tools/locations.js",
 		css: ["{{Places}}/css/tools/locations.css", "{{Places}}/css/icons/icons.css"]

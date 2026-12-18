@@ -27,3 +27,12 @@
 	font-size: 12px;
 	white-space: normal;
 }
+.Places_location_preview_tool .Places_location_preview_directions {
+	margin-top: 4px;
+	font-size: 12px;
+}
+.Places_location_preview_tool .Places_location_preview_directions a {
+	margin-right: 10px;
+	text-decoration: underline;
+	color: inherit;
+}

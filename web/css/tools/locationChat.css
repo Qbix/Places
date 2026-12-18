@@ -1,0 +1,58 @@
+/* Places/location/chat: the "Location" dialog opened from the chat + menu.
+   Light by default, dark follows prefers-color-scheme. Text color is inherited
+   from the dialog. */
+
+.Places_location_chat_dialog {
+    --Places-divider: rgba(0, 0, 0, 0.12);
+    --Places-hover: rgba(0, 0, 0, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+    .Places_location_chat_dialog {
+        --Places-divider: rgba(255, 255, 255, 0.12);
+        --Places-hover: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.Places_location_chat_dialog .Q_dialog_content {
+    padding: 4px 0 12px;
+}
+
+.Places_location_chat_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.Places_location_chat_item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--Places-divider);
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.12s;
+}
+
+.Places_location_chat_item:last-child {
+    border-bottom: none;
+}
+
+.Places_location_chat_item:hover,
+.Places_location_chat_item:active {
+    background: var(--Places-hover);
+}
+
+.Places_location_chat_emoji {
+    flex: 0 0 32px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.Places_location_chat_title {
+    font-size: 16px;
+    font-weight: 600;
+}
