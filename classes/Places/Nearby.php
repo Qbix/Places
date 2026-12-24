@@ -83,18 +83,28 @@ class Places_Nearby
 		list($latQuantized, $longQuantized, $latGrid, $longGrid)
 			= Places::quantize($latitude, $longitude, $meters * 2);
 
-		// Figure out which half of the cell we are in
-		$latOffset  = ($latitude - $latQuantized) / $latGrid;
-		$longOffset = ($longitude - $longQuantized) / $longGrid;
-
-		$latBase  = ($latOffset >= 0.5) ? $latQuantized + $latGrid : $latQuantized;
-		$longBase = ($longOffset >= 0.5) ? $longQuantized + $longGrid : $longQuantized;
+		// Figure out which half of the cell we are in, counting rows as whole numbers
+		// so that a row's latitude is computed the way Places::quantize() computes it
+		$latOffset = ($latitude - $latQuantized) / $latGrid;
+		$latRow = round($latQuantized / $latGrid);
+		$latBase = ($latOffset >= 0.5) ? $latRow + 1 : $latRow;
 
 		$result = array();
 		for ($i = 0; $i <= 1; $i++) {
+			$rowLat = ($latBase - $i) * $latGrid;
+
+			// A cell is wider, in degrees of longitude, the further its row is from the equator,
+			// so every row has its own longitude grid. Taking the grid of the user's own row for
+			// both rows would put the other row's cells where no publisher snaps to.
+			list(, $longRow, , $longGridRow)
+				= Places::quantize($rowLat + $latGrid / 2, $longitude, $meters * 2);
+			$longOffset = ($longitude - $longRow) / $longGridRow;
+			$longCell = round($longRow / $longGridRow);
+			$longBase = ($longOffset >= 0.5) ? $longCell + 1 : $longCell;
+
 			for ($j = 0; $j <= 1; $j++) {
-				$latQ  = $latBase  - $i * $latGrid;
-				$longQ = $longBase - $j * $longGrid;
+				$longQ = ($longBase - $j) * $longGridRow;
+				$latQ = $rowLat;
 
 				// Normalize
 				if ($longQ > 180)  $longQ = $longQ % 180 - 180;

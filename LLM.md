@@ -343,6 +343,7 @@ Places.geolocation.requireLogin — whether geolocation POST requires login
 | Using arbitrary meters value with `forSubscribers` | Must be one of the values in `Places/nearby/meters` config |
 | `Places_Nearby::subscribe(...)` without checking login | `subscribe`/`join` call `Users::loggedInUser(true)` — throws if not logged in |
 | Trusting nearby results as exact matches | Filter with `Places::distance()` — grid overlap means some results are slightly out of range |
+| Subscribing to a block built from one row's longitude grid | `forSubscribers()` takes the longitude grid of each of its two rows from that row's latitude. Streams that were subscribed to with the older block names for the second row need to be subscribed again |
 | Setting user location with `$stream->save()` | Use `Places_Location::changed()` — handles postcode lookup, geohash, join/leave, events |
 | Hardcoding coordinates in nearby stream names | Use `Places_Nearby::streamName()` — handles geohash + meters encoding |
 | Forgetting `Places.google.keys.server` config | Autocomplete and location lookup throw without it |
