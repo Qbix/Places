@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS "{{prefix}}address_unit" (
+  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+  "address" TEXT NOT NULL,
+  "unit" TEXT NOT NULL,
+  "floor" INTEGER,
+  "source" TEXT NOT NULL DEFAULT 'generated',
+  "fullData" TEXT,
+  "bbl" TEXT,
+  "insertedTime" TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "{{prefix}}address_unit_address" ON "{{prefix}}address_unit" ("address", "unit");
+
+CREATE INDEX IF NOT EXISTS "{{prefix}}address_unit_bbl" ON "{{prefix}}address_unit" ("bbl");
+
+CREATE INDEX IF NOT EXISTS "{{prefix}}address_unit_source" ON "{{prefix}}address_unit" ("source");
