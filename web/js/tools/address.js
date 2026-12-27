@@ -44,21 +44,7 @@ Q.Tool.define("Places/address", function _Places_address(options) {
 	state.mapElement = state.mapElement || $('<div />').appendTo(this.element)[0];
 
 	var p = Q.pipe(['google', 'filter'], function (params, subjects) {
-    // 1. Dynamic import of the modern places library using Promises
-    google.maps.importLibrary("places")
-        .then(function (library) {
-            // 2. Assign the new Place class to your tool state
-            tool.Place = library.Place;
-            
-            // 3. Keep a reference to your map element if your tool logic requires it
-            tool.mapElement = state.mapElement; 
-            
-            // 4. Trigger your tool refresh now that the API is ready
-            tool.refresh();
-        })
-        .catch(function (error) {
-            console.error("Failed to load Google Maps Places library:", error);
-        });
+		tool.refresh();
 	});
 	Q.Places.loadGoogleMaps(p.fill('google'));
 	$('<div />').tool('Q/filter', state.filter, 'Q_filter')
@@ -132,7 +118,7 @@ Q.Tool.define("Places/address", function _Places_address(options) {
 	 * @param {Function} callback
 	 */
 	refresh: function (callback) {
-		if (!this.filter) {
+		if (!this.filter || !window.google || !google.maps) {
 			return false; // not ready yet
 		}
 		var tool = this;
@@ -157,17 +143,15 @@ Q.Tool.define("Places/address", function _Places_address(options) {
 		if (!latitude || !longitude || !searchQuery) {
 			return Q.handle(callback);
 		}
-		var types = state.types;
-		var fields = {
-			location: new google.maps.LatLng(latitude, longitude),
-			keyword: searchQuery,
-			rankBy: google.maps.places.RankBy.DISTANCE 
-		};
-		if (types) {
-			fields.type = Q.first(types);
-		}
+		var type = state.types && Q.first(state.types);
 		var $table = $('<table />').appendTo($results);
-		tool.service.nearbySearch(fields, function (places) {
+		var latest = Q.latest(tool);
+
+		// places is in the shape of the legacy PlacesService results
+		function _show(places) {
+			if (!Q.latest(tool, latest)) {
+				return; // a newer search has started
+			}
 			$('.Places_address_results_loading', $results).hide();
 			Q.each(places, function (i, place) {
 				var l, d, m, distance, $distance = null;
@@ -181,7 +165,7 @@ Q.Tool.define("Places/address", function _Places_address(options) {
 						latitude, longitude, l.lat(), l.lng()
 					);
 					if (distance > meters) {
-						return false;
+						return;
 					}
 					d = distance;
 					if (state.metric) {
@@ -211,6 +195,48 @@ Q.Tool.define("Places/address", function _Places_address(options) {
 			});
 			Q.handle(callback);
 			_results[''] = $results.html();
+		}
+
+		// for API keys that don't have Places API (New) enabled
+		function _legacySearch() {
+			tool.service = tool.service
+				|| new google.maps.places.PlacesService(state.mapElement);
+			var fields = {
+				location: new google.maps.LatLng(latitude, longitude),
+				keyword: searchQuery,
+				rankBy: google.maps.places.RankBy.DISTANCE
+			};
+			if (type) {
+				fields.type = type;
+			}
+			tool.service.nearbySearch(fields, _show);
+		}
+
+		Promise.resolve().then(function () {
+			return google.maps.importLibrary('places');
+		}).then(function (library) {
+			var request = {
+				textQuery: searchQuery,
+				fields: ['id', 'displayName', 'formattedAddress', 'location'],
+				locationBias: {lat: parseFloat(latitude), lng: parseFloat(longitude)},
+				rankPreference: 'DISTANCE'
+			};
+			if (type) {
+				request.includedType = type;
+			}
+			return library.Place.searchByText(request);
+		}).then(function (result) {
+			_show(result.places.map(function (place) {
+				return {
+					place_id: place.id,
+					name: place.displayName,
+					vicinity: place.formattedAddress,
+					geometry: {location: place.location}
+				};
+			}));
+		}).catch(function (error) {
+			console.warn('Places/address: falling back to nearbySearch', error);
+			_legacySearch();
 		});
 	}
 });
