@@ -559,6 +559,7 @@ Places.Dialogs = {
 		}, toolOptions));
 		Q.Text.get('Places/content', function (err, text) {
 			Q.Dialogs.push(Q.extend({
+				emoji: '📍',
 				title: text.location.dialog.title,
 				content: element,
 				onClose: function () {

@@ -63,6 +63,7 @@ Q.Tool.define("Places/location/chat", ["Streams/chat"], function (options) {
 				.appendTo($list);
 		});
 		Q.Dialogs.push({
+			emoji: '📍',
 			title: 'Location',
 			className: 'Places_location_chat_dialog',
 			content: $list
