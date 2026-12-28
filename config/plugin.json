@@ -17,7 +17,8 @@
 		"handlersAfterEvent": {
 			"Streams/interest/add": ["Places/after/Streams_interest_add"],
 			"Streams/interest/remove": ["Places/after/Streams_interest_remove"],
-			"Q/session/write": ["Places/after/Q_session_write"]
+			"Q/session/write": ["Places/after/Q_session_write"],
+			"Streams/Avatar/details": ["Places/after/Streams_Avatar_details"]
 		},
 		"web": {
 			"contentSecurityPolicy": {
@@ -187,6 +188,10 @@
 		}
 	},
 	"Places": {
+		"userChooser": {
+			"flags": false, /* show each person's country flag in every user chooser */
+			"allowFlags": false /* let a user chooser ask for flags with {flags: true} */
+		},
 		"nearby": {
 			"meters": [1000, 5000, 10000, 15000, 20000, 25000, 50000, 75000, 100000],
 			"defaultMeters": 50000,
