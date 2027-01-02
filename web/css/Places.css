@@ -145,7 +145,8 @@
 }
 
 .Q_filter_tool .Q_filter_results table {
-	width: 100%; background: #fff;
+	width: 100%;
+	background: transparent;
 }
 
 .Q_filter_tool .Q_filter_results table td {
@@ -153,7 +154,7 @@
 }
 
 .Q_filter_tool .Q_filter_results tr:hover {
-	background: #ccc; cursor: pointer;
+	background: var(--surface-muted, #ccc); cursor: pointer;
 }
 
 .Q_filter_tool .Places_placeInfo {
@@ -189,7 +190,6 @@
 .Places_address_tool input {
     font-size: 16px;
     overflow: hidden;
-    background: white;
     padding: 8px;
     box-sizing: border-box;
 }
@@ -201,5 +201,8 @@
 @media (prefers-color-scheme: dark) {
 	.Places_globe_shadow {
 		filter: brightness(0.2);
+	}
+	.Q_filter_tool .Q_filter_results tr:hover {
+		background: var(--surface-muted, #3a3a3c);
 	}
 }
